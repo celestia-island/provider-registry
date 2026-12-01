@@ -16,3 +16,5 @@ __pycache__/
 # checkout when the runner's python3 has no `toml` wheel (PEP 668 forbids the
 # system env), so it must never show up as an untracked change.
 /.venv/
+# mimosa security-scan state
+.mimosa/
