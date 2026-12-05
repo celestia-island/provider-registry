@@ -1,0 +1,20 @@
+# MiniMax-M2.1
+# Provider: qwen
+
+[model]
+id = "MiniMax/MiniMax-M2.1"
+name = "MiniMax-M2.1"
+provider_id = "qwen"
+
+context_window = 204800
+max_output_tokens = 131072
+supports_vision = false
+supports_function_calling = true
+supports_streaming = true
+supports_reasoning = true
+tags = ["reasoning"]
+
+[model.pricing]
+input_per_million = 0.3146
+output_per_million = 1.2584
+cached_per_million = 0.031461

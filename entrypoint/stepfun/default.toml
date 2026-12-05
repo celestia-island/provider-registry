@@ -27,9 +27,9 @@ es = "Stepfun (China)"
 ru = "Stepfun (Китай)"
 
 [entrypoint.defaults]
-deep = "step-3.7-flash"
-normal = "step-3.5-flash"
-basic = "step-3.5-flash-2603"
+deep = "step-5"
+normal = "step-3.7-flash"
+basic = "step-3.5-flash"
 
 [entrypoint.defaults.max_concurrent]
 deep = 1
@@ -53,6 +53,30 @@ supports_vision = false
 input_per_million = 2.05
 output_per_million = 9.59
 cached_per_million = 0.41
+
+[[entrypoint.models]]
+id = "stepaudio-2.5-chat"
+
+[entrypoint.models.pricing]
+input_per_million = 1.9463
+output_per_million = 4.7909
+cached_per_million = 0.44915
+
+[[entrypoint.models]]
+id = "step-5"
+
+[entrypoint.models.pricing]
+input_per_million = 1.0504
+output_per_million = 3.0012
+cached_per_million = 0.10504
+
+[[entrypoint.models]]
+id = "step-1o-turbo-vision"
+
+[entrypoint.models.pricing]
+input_per_million = 0.3743
+output_per_million = 1.1977
+cached_per_million = 0.074858
 
 [[entrypoint.models]]
 id = "step-3.7-flash"

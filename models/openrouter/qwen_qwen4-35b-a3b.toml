@@ -1,0 +1,20 @@
+# Qwen4 35B-A3B
+# Provider: openrouter
+
+[model]
+id = "qwen/qwen4-35b-a3b"
+name = "Qwen4 35B-A3B"
+provider_id = "openrouter"
+
+context_window = 1048576
+max_output_tokens = 65536
+supports_vision = true
+supports_function_calling = true
+supports_streaming = true
+supports_reasoning = true
+tags = ["vision", "reasoning"]
+
+[model.pricing]
+input_per_million = 0.06
+output_per_million = 0.36
+cached_per_million = 0.003
