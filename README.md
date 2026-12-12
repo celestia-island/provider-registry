@@ -1,29 +1,28 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/celestia-island/celestia-island.github.io/main/res/logos/entelecheia.webp" alt="Provider Registry" width="120">
-</p>
+<p align="center"><img src="https://raw.githubusercontent.com/celestia-island/celestia-island.github.io/main/res/logos/entelecheia.webp" alt="Provider Registry" width="120" /></p>
 
 <h1 align="center">Provider Registry</h1>
 
-<p align="center">
-  Shared provider and model configuration registry for LLM chat and web search.<br>
-  Consumed by <a href="https://github.com/celestia-island/entelecheia">Entelecheia</a>,
-  <a href="https://github.com/celestia-island/shittim-chest">Shittim Chest</a> and
-  <a href="https://github.com/celestia-island/plana">plana</a> — each one vendors a snapshot
-  of this data into its own build — and synced at runtime by
-  <a href="https://github.com/celestia-island/arona">arona</a> from the published
-  <a href="#catalog-index">catalog index</a> (see <a href="#consumers">Consumers</a>).
-</p>
+<p align="center"><strong>Shared provider and model configuration registry for LLM chat and web search</strong></p>
 
-<p align="center">
-  <a href="docs/README.zh-CN.md">简体中文</a> ·
-  <a href="docs/README.zh-TW.md">繁體中文</a> ·
-  <a href="docs/README.ja.md">日本語</a> ·
-  <a href="docs/README.ko.md">한국어</a> ·
-  <a href="docs/README.fr.md">Français</a> ·
-  <a href="docs/README.es.md">Español</a> ·
-  <a href="docs/README.ru.md">Русский</a> ·
-  <a href="docs/README.ar.md">العربية</a>
-</p>
+<div align="center">
+
+[![License: CC0 1.0](https://img.shields.io/badge/license-CC0%201.0-blue.svg)](LICENSE)
+[![Catalog](https://img.shields.io/github/actions/workflow/status/celestia-island/provider-registry/catalog-validate.yml)](https://github.com/celestia-island/provider-registry/actions/workflows/catalog-validate.yml)
+
+</div>
+
+<div align="center">
+
+[简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [Français](docs/README.fr.md) · [Español](docs/README.es.md) · [Русский](docs/README.ru.md) · [العربية](docs/README.ar.md)
+
+</div>
+
+Consumed by <a href="https://github.com/celestia-island/entelecheia">Entelecheia</a>,
+<a href="https://github.com/celestia-island/shittim-chest">Shittim Chest</a> and
+<a href="https://github.com/celestia-island/plana">plana</a> — each one vendors a snapshot
+of this data into its own build — and synced at runtime by
+<a href="https://github.com/celestia-island/arona">arona</a> from the published
+<a href="#catalog-index">catalog index</a> (see <a href="#consumers">Consumers</a>).
 
 ---
 
