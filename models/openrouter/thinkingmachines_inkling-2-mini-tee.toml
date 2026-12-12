@@ -1,0 +1,20 @@
+# Inkling 2 Mini (TEE)
+# Provider: openrouter
+
+[model]
+id = "thinkingmachines/inkling-2-mini:tee"
+name = "Inkling 2 Mini (TEE)"
+provider_id = "openrouter"
+
+context_window = 262144
+max_output_tokens = 65536
+supports_vision = true
+supports_function_calling = true
+supports_streaming = true
+supports_reasoning = true
+tags = ["cost_effective", "vision", "reasoning"]
+
+[model.pricing]
+input_per_million = 0.0241
+output_per_million = 0.0965
+cached_per_million = 0.011399

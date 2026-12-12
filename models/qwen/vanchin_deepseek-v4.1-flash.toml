@@ -1,0 +1,20 @@
+# vanchin/deepseek-v4.1-flash
+# Provider: qwen
+
+[model]
+id = "vanchin/deepseek-v4.1-flash"
+name = "vanchin/deepseek-v4.1-flash"
+provider_id = "qwen"
+
+context_window = 1048576
+max_output_tokens = 393216
+supports_vision = false
+supports_function_calling = true
+supports_streaming = true
+supports_reasoning = false
+tags = ["flagship", "vision", "reasoning"]
+
+[model.pricing]
+input_per_million = 0.2994
+output_per_million = 1.1975
+cached_per_million = 0.005987

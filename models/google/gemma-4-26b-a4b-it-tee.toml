@@ -1,0 +1,24 @@
+# gemma-4-26b-a4b-it:tee
+# Provider: google
+
+[model]
+id = "gemma-4-26b-a4b-it:tee"
+name = "gemma-4-26b-a4b-it:tee"
+provider_id = "google"
+
+context_window = 262144
+max_output_tokens = 65536
+supports_vision = false
+supports_function_calling = true
+supports_streaming = true
+supports_reasoning = false
+tags = ["vision", "reasoning"]
+
+[model.pricing]
+input_per_million = 0.03
+output_per_million = 0.12
+cached_per_million = 0.0086
+
+[model.score]
+value = 4.0
+source = "artificial_analysis"

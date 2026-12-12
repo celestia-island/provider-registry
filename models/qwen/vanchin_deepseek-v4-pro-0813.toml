@@ -1,0 +1,19 @@
+# vanchin/deepseek-v4-pro-0813
+# Provider: qwen
+
+[model]
+id = "vanchin/deepseek-v4-pro-0813"
+name = "vanchin/deepseek-v4-pro-0813"
+provider_id = "qwen"
+
+context_window = 1048576
+max_output_tokens = 393216
+supports_vision = false
+supports_function_calling = true
+supports_streaming = true
+supports_reasoning = false
+tags = ["flagship", "reasoning"]
+
+[model.pricing]
+input_per_million = 1.3472
+output_per_million = 4.0415

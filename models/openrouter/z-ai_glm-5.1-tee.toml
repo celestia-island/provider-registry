@@ -1,0 +1,20 @@
+# z-ai/glm-5.1:tee
+# Provider: openrouter
+
+[model]
+id = "z-ai/glm-5.1:tee"
+name = "z-ai/glm-5.1:tee"
+provider_id = "openrouter"
+
+context_window = 202752
+max_output_tokens = 65535
+supports_vision = false
+supports_function_calling = true
+supports_streaming = true
+supports_reasoning = false
+tags = ["flagship", "reasoning"]
+
+[model.pricing]
+input_per_million = 0.94
+output_per_million = 2.95
+cached_per_million = 0.17014
