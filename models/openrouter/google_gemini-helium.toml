@@ -1,0 +1,20 @@
+# Gemini Helium
+# Provider: openrouter
+
+[model]
+id = "google/gemini-helium"
+name = "Gemini Helium"
+provider_id = "openrouter"
+
+context_window = 1048576
+max_output_tokens = 65536
+supports_vision = true
+supports_function_calling = true
+supports_streaming = true
+supports_reasoning = true
+tags = ["vision", "reasoning"]
+
+[model.pricing]
+input_per_million = 1.5
+output_per_million = 7.5
+cached_per_million = 0.075
