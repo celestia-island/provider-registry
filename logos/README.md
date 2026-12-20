@@ -40,7 +40,7 @@ otherwise use the icon library, simple-icons, then letter fallback:
   mark follows the theme text. `brand_color` records the vendor hue for the
   consumer chip tint (required for mono entries).
 - `brand` — original vendor fills kept (doubao's color cloud and Z.ai's
-  dark-plate/white-Z official mark; 20 mono + 2 brand entries).
+  dark-plate/white-Z official mark; 23 mono + 2 brand entries).
 
 `pre_clean = "inline-css"` resolves `<style>` CLASS rules into presentation
 attributes before that walk — official Illustrator exports put every fill
