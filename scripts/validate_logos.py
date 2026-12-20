@@ -152,8 +152,12 @@ def validate(root: Path) -> list[str]:
                 " (it drives the consumer chip tint)"
             )
 
-    # 3: coverage — every directory-provider is deliberate (logo or fallback).
-    unlisted = sorted(dir_ids.difference(entries.keys(), LETTER_FALLBACK.keys()))
+    # 3: coverage — every provider-facing id (registry row OR directory) is
+    # deliberate (logo or fallback). Registry-only rows used to escape this
+    # check, so adding a manifest entry for one could be deleted without any
+    # gate noticing.
+    covered_ids = dir_ids | set(providers)
+    unlisted = sorted(covered_ids.difference(entries.keys(), LETTER_FALLBACK.keys()))
     for provider in unlisted:
         problems.append(
             f"provider '{provider}' has no logos/manifest.toml entry and is not"

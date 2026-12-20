@@ -33,6 +33,9 @@ otherwise use the icon library, simple-icons, then letter fallback:
    the 2026-11-10 ruling: the models they serve render the ACTUAL
    DEVELOPER's mark via the consumer's model-family mapping, and
    relay-exclusive models render bare.**
+   Cerebras is an operator row too, but it ships its own first-party
+   identity and is not one of those four relay/reseller rows, so it carries
+   a mark.
 
 ## Modes
 
