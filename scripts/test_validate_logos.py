@@ -90,6 +90,14 @@ name = "Prov Two"
 brand_prefixes = ["Provtwo", "PW"]
 """
 
+# Single-row variant for fixtures that only need provone: the coverage gate
+# now also demands a mark for REGISTRY's provtwo row.
+REGISTRY_ONE = """
+[[international.developers]]
+id = "provone"
+name = "Prov One"
+"""
+
 
 def expect_fail(name: str, problems: list[str], needle: str) -> None:
     if not problems:
@@ -233,8 +241,57 @@ def test_zai_uses_the_verified_first_party_mark() -> None:
     assert b'viewBox="0 0 30 30"' in raw
 
 
-def test_manifest_file_drift() -> None:
+def test_registry_only_providers_need_a_mark() -> None:
+    """Registry rows without an entrypoint/models dir were invisible to the
+    coverage gate: dropping their manifest entry left every check green."""
     with TmpTree(REGISTRY) as root:
+        sha = write_logo(root, "provone", SAMPLE_SVG)
+        manifest(MANIFEST_ENTRY.format(sha=sha), root)
+        expect_fail("registry-only coverage", vl.validate(root), "'provtwo' has no")
+
+
+def test_baichuan_cerebras_yi_marks_are_pinned() -> None:
+    """The three registry-only marks added in the 2026-12-20 wave: a source
+    swap or a silent deletion must fail here, not only in a consumer sync."""
+    import hashlib
+    import tomllib
+
+    manifest = tomllib.loads((ROOT / "logos" / "manifest.toml").read_text())
+    expected = {
+        "baichuan": (
+            "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/baichuan.svg",
+            "FF6933",
+            "d1f4599772f8b4f7e5a0b14b0dd0295ef00d6ecbbf311f46dfa26121f2174a01",
+            "Baichuan",
+        ),
+        "cerebras": (
+            "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/cerebras.svg",
+            "F15A29",
+            "995c184c0f59f122ff10ed35c7941eaf5d578b88aaf5fe9a7eb1d26ec8bf8040",
+            "Cerebras",
+        ),
+        "yi": (
+            "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/yi.svg",
+            "003425",
+            "4b96fd2f839b4601f6bdac89778d7f19c6cefe9ea0bb5f1d9cb8bec1207735f5",
+            "Yi",
+        ),
+    }
+    for provider, (url, color, sha, word) in expected.items():
+        row = manifest[provider]
+        assert row["source"] == "lobehub", provider
+        assert row["source_url"] == url, provider
+        assert row["mode"] == "mono", provider
+        assert row["brand_color"] == color, provider
+        assert row["combine"]["word"] == word, provider
+        raw = (ROOT / "logos" / f"{provider}.svg").read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == sha, provider
+        combine = (ROOT / "logos" / "combine" / f"{provider}.svg").read_bytes()
+        assert hashlib.sha256(combine).hexdigest() == row["combine"]["sha256"], provider
+
+
+def test_manifest_file_drift() -> None:
+    with TmpTree(REGISTRY_ONE) as root:
         sha = write_logo(root, "provone", SAMPLE_SVG)
         manifest(MANIFEST_ENTRY.format(sha=sha), root)
         assert vl.validate(root) == [], f"clean fixture failed: {vl.validate(root)}"
@@ -247,7 +304,7 @@ def test_manifest_file_drift() -> None:
         if not any(("sha256" in p) or ("not the normalized form" in p) for p in problems):
             raise AssertionError(f"hand-edited svg: undetected: {problems}")
 
-    with TmpTree(REGISTRY) as root:
+    with TmpTree(REGISTRY_ONE) as root:
         sha = write_logo(root, "provone", SAMPLE_SVG)
         manifest(MANIFEST_ENTRY.format(sha="0" * 64), root)
         expect_fail("sha drift", vl.validate(root), "sha256")
@@ -276,7 +333,7 @@ def test_provider_resolution_and_coverage() -> None:
         assert vl.validate(root) == [], f"fallback fixture failed: {vl.validate(root)}"
         # A stale fallback row (provider without a dir) is named too.
         vl.LETTER_FALLBACK["ghostdir"] = "stale row"
-        expect_fail("stale fallback", vl.validate(root), "no entrypoint/ or")
+        expect_fail("stale fallback", vl.validate(root), "no provider row")
         del vl.LETTER_FALLBACK["ghostdir"]
         del vl.LETTER_FALLBACK["provtwo"]
 
@@ -290,11 +347,11 @@ def seeded_tree(registry_text: str) -> Iterator[Path]:
 
 
 def test_brand_prefixes_shape() -> None:
-    for root in seeded_tree(REGISTRY + '\n[[chinese.developers]]\nid = "provthree"\nname = "P3"\nbrand_prefixes = ["A", "a"]\n'):
+    for root in seeded_tree(REGISTRY_ONE + '\n[[chinese.developers]]\nid = "provthree"\nname = "P3"\nbrand_prefixes = ["A", "a"]\n'):
         expect_fail("duplicate prefixes", vl.validate(root), "duplicates")
-    for root in seeded_tree(REGISTRY + '\n[[chinese.developers]]\nid = "provthree"\nname = "P3"\nbrand_prefixes = "GLM"\n'):
+    for root in seeded_tree(REGISTRY_ONE + '\n[[chinese.developers]]\nid = "provthree"\nname = "P3"\nbrand_prefixes = "GLM"\n'):
         expect_fail("non-list prefixes", vl.validate(root), "list of strings")
-    for root in seeded_tree(REGISTRY + '\n[[chinese.developers]]\nid = "provthree"\nname = "P3"\nbrand_prefixes = ["GL#/M"]\n'):
+    for root in seeded_tree(REGISTRY_ONE + '\n[[chinese.developers]]\nid = "provthree"\nname = "P3"\nbrand_prefixes = ["GL#/M"]\n'):
         expect_fail("path-like prefix", vl.validate(root), "path-like")
 
 
@@ -302,7 +359,7 @@ def test_mono_needs_brand_color() -> None:
     # Negative pin for the mono-tint rule: a mono record without brand_color
     # loses the chip tint that keeps the theme-safe mark readable, so the
     # audit must name it (mutation E proved this check had zero coverage).
-    with TmpTree(REGISTRY) as root:
+    with TmpTree(REGISTRY_ONE) as root:
         sha = write_logo(root, "provone", SAMPLE_SVG)
         manifest(
             MANIFEST_ENTRY.format(sha=sha).replace('brand_color = "4D6BFE"\n', ""),
@@ -317,7 +374,7 @@ def test_rewrite_roundtrip() -> None:
     # rewrites in a row must be byte-identical (no blank-line inflation).
     import tomllib
 
-    with TmpTree(REGISTRY) as root:
+    with TmpTree(REGISTRY_ONE) as root:
         sha = write_logo(root, "provone", SAMPLE_SVG)
         (root / "logos" / "manifest.toml").write_text(
             "# hand note 2026-01-01\n"
@@ -353,7 +410,7 @@ def test_rewrite_roundtrip() -> None:
     # Escaping corner cases (R3 round: legal-but-tricky TOML inputs must
     # re-serialize to VALID bytes, never silently reshape): quoted keys,
     # dotted keys, quoted nested keys, control characters in values.
-    with TmpTree(REGISTRY) as root:
+    with TmpTree(REGISTRY_ONE) as root:
         sha = write_logo(root, "provone", SAMPLE_SVG)
         (root / "logos" / "manifest.toml").write_text(
             MANIFEST_ENTRY.format(sha=sha)
@@ -432,6 +489,8 @@ def main() -> int:
     test_normalization()
     test_real_tree_validates()
     test_zai_uses_the_verified_first_party_mark()
+    test_registry_only_providers_need_a_mark()
+    test_baichuan_cerebras_yi_marks_are_pinned()
     test_manifest_file_drift()
     test_provider_resolution_and_coverage()
     test_brand_prefixes_shape()

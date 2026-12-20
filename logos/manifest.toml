@@ -38,6 +38,23 @@ license = "MIT (icon library path data); the mark is Anthropic (Claude product m
 sha256 = "561c04b237accbbf7ff16d3df5fd1aa68bd6e700c0f9757b481971fee644d680"
 fetched_at = "2026-11-21"
 
+[baichuan]
+source = "lobehub"
+source_url = "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/baichuan.svg"
+mode = "mono"
+license = "MIT (icon library path data); the mark is Baichuan's trademark"
+brand_color = "FF6933"
+sha256 = "d1f4599772f8b4f7e5a0b14b0dd0295ef00d6ecbbf311f46dfa26121f2174a01"
+fetched_at = "2026-12-20"
+
+[baichuan.combine]
+lobehub_mark = "baichuan"
+lobehub_text = "baichuan"
+word = "Baichuan"
+license = "MIT (icon library path data); the mark is Baichuan's trademark"
+sha256 = "002d90ae82fecc7833065d75aefa3a71ab19b92f7493eccce614d890af572be8"
+fetched_at = "2026-12-20"
+
 [baidu]
 source = "lobehub"
 source_url = "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/wenxin.svg"
@@ -54,6 +71,23 @@ word = "Wenxin"
 license = "MIT (icon library path data); the mark is Baidu (Wenxin/ERNIE product mark)'s trademark"
 sha256 = "55b67633dacec327773926e263ef883c5f4739d226b3af12cac6a97e004914d0"
 fetched_at = "2026-11-21"
+
+[cerebras]
+source = "lobehub"
+source_url = "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/cerebras.svg"
+mode = "mono"
+license = "MIT (icon library path data); the mark is Cerebras's trademark"
+brand_color = "F15A29"
+sha256 = "995c184c0f59f122ff10ed35c7941eaf5d578b88aaf5fe9a7eb1d26ec8bf8040"
+fetched_at = "2026-12-20"
+
+[cerebras.combine]
+lobehub_mark = "cerebras"
+lobehub_text = "cerebras"
+word = "Cerebras"
+license = "MIT (icon library path data); the mark is Cerebras's trademark"
+sha256 = "53f6d73440f14b7f26cc0858d06f07ab1140bde5585bf9bd52b23a01d206b30e"
+fetched_at = "2026-12-20"
 
 [cohere]
 source = "lobehub"
@@ -377,6 +411,23 @@ word = "Grok"
 license = "MIT (icon library path data); the mark is xAI (Grok)'s trademark; the library ships no grok -color artwork"
 sha256 = "9aed231e833cf1e8cbef40aaf1999cb6da8ae48fa6076679401d0204eef13469"
 fetched_at = "2026-11-21"
+
+[yi]
+source = "lobehub"
+source_url = "https://unpkg.com/@lobehub/icons-static-svg@1.102.0/icons/yi.svg"
+mode = "mono"
+license = "MIT (icon library path data); the mark is 01.AI (Yi)'s trademark"
+brand_color = "003425"
+sha256 = "4b96fd2f839b4601f6bdac89778d7f19c6cefe9ea0bb5f1d9cb8bec1207735f5"
+fetched_at = "2026-12-20"
+
+[yi.combine]
+lobehub_mark = "yi"
+lobehub_text = "yi"
+word = "Yi"
+license = "MIT (icon library path data); the mark is 01.AI (Yi)'s trademark"
+sha256 = "775ee145cd34fc154a625616b9a01ef91814ff46ed675aa9d0cf6503ff07e014"
+fetched_at = "2026-12-20"
 
 [zhipu_glm]
 source = "official"
