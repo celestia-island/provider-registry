@@ -10,10 +10,11 @@ Checks (all offline, stdlib only):
 2. Manifest provider ids resolve to a `registry.toml` row (any model-provider
    group; the `compatible` protocol placeholders and the `search` groups are
    not logo carriers).
-3. Coverage: every provider that ships an `entrypoint/<id>/` or a
-   `models/<id>/` directory has a manifest entry OR is on the LETTER_FALLBACK
-   allowlist below — a provider with no usable vector source must be listed
-   there DELIBERATELY, not silently absent.
+3. Coverage: every provider-facing id (a `registry.toml` model-provider row,
+   or a provider that ships an `entrypoint/<id>/` or `models/<id>/`
+   directory) has a manifest entry OR is on the LETTER_FALLBACK allowlist
+   below — a provider with no usable vector source must be listed there
+   DELIBERATELY, not silently absent.
 4. `brand_prefixes` on registry rows (the consumer-facing brand words used to
    split a display label into vendor prefix + model version) are well-formed:
    a list of distinct strings, no empties, no slash/pound characters (they are
@@ -163,11 +164,11 @@ def validate(root: Path) -> list[str]:
             f"provider '{provider}' has no logos/manifest.toml entry and is not"
             " on validate_logos.py's LETTER_FALLBACK allowlist — pick one"
         )
-    stale = sorted(set(LETTER_FALLBACK).difference(dir_providers(root)))
+    stale = sorted(set(LETTER_FALLBACK).difference(covered_ids))
     for provider in stale:
         problems.append(
-            f"LETTER_FALLBACK names '{provider}', which ships no entrypoint/ or"
-            " models/ directory anymore — drop the row"
+            f"LETTER_FALLBACK names '{provider}', which ships no provider row or"
+            " entrypoint//models directory anymore — drop the row"
         )
 
     # 4: brand_prefixes shape (registry rows are the consumer-facing source).

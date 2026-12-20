@@ -245,7 +245,9 @@ def test_registry_only_providers_need_a_mark() -> None:
     """Registry rows without an entrypoint/models dir were invisible to the
     coverage gate: dropping their manifest entry left every check green."""
     with TmpTree(REGISTRY) as root:
-        expect_fail("registry-only coverage", vl.validate(root), "'provone' has no")
+        sha = write_logo(root, "provone", SAMPLE_SVG)
+        manifest(MANIFEST_ENTRY.format(sha=sha), root)
+        expect_fail("registry-only coverage", vl.validate(root), "'provtwo' has no")
 
 
 def test_baichuan_cerebras_yi_marks_are_pinned() -> None:
@@ -331,7 +333,7 @@ def test_provider_resolution_and_coverage() -> None:
         assert vl.validate(root) == [], f"fallback fixture failed: {vl.validate(root)}"
         # A stale fallback row (provider without a dir) is named too.
         vl.LETTER_FALLBACK["ghostdir"] = "stale row"
-        expect_fail("stale fallback", vl.validate(root), "no entrypoint/ or")
+        expect_fail("stale fallback", vl.validate(root), "no provider row")
         del vl.LETTER_FALLBACK["ghostdir"]
         del vl.LETTER_FALLBACK["provtwo"]
 
@@ -487,6 +489,8 @@ def main() -> int:
     test_normalization()
     test_real_tree_validates()
     test_zai_uses_the_verified_first_party_mark()
+    test_registry_only_providers_need_a_mark()
+    test_baichuan_cerebras_yi_marks_are_pinned()
     test_manifest_file_drift()
     test_provider_resolution_and_coverage()
     test_brand_prefixes_shape()
