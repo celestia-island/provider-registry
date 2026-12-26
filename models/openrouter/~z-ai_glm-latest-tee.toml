@@ -1,0 +1,20 @@
+# GLM Latest (TEE)
+# Provider: openrouter
+
+[model]
+id = "~z-ai/glm-latest:tee"
+name = "GLM Latest (TEE)"
+provider_id = "openrouter"
+
+context_window = 1048576
+max_output_tokens = 943718
+supports_vision = false
+supports_function_calling = true
+supports_streaming = true
+supports_reasoning = true
+tags = ["reasoning"]
+
+[model.pricing]
+input_per_million = 1.8
+output_per_million = 5.75
+cached_per_million = 0.45

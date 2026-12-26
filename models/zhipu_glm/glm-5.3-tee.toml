@@ -1,0 +1,24 @@
+# glm-5.3:tee
+# Provider: zhipu_glm
+
+[model]
+id = "glm-5.3:tee"
+name = "glm-5.3:tee"
+provider_id = "zhipu_glm"
+
+context_window = 1048576
+max_output_tokens = 943718
+supports_vision = false
+supports_function_calling = true
+supports_streaming = true
+supports_reasoning = false
+tags = ["flagship", "reasoning"]
+
+[model.pricing]
+input_per_million = 1.8
+output_per_million = 5.75
+cached_per_million = 0.45
+
+[model.score]
+value = 57.91
+source = "design_arena"

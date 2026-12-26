@@ -1,0 +1,20 @@
+# Mistral 5 Nano
+# Provider: openrouter
+
+[model]
+id = "mistralai/mistral-5-nano"
+name = "Mistral 5 Nano"
+provider_id = "openrouter"
+
+context_window = 1048576
+max_output_tokens = 262144
+supports_vision = true
+supports_function_calling = true
+supports_streaming = true
+supports_reasoning = true
+tags = ["vision", "reasoning"]
+
+[model.pricing]
+input_per_million = 0.042
+output_per_million = 0.12
+cached_per_million = 0.005
