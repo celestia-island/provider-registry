@@ -61,6 +61,7 @@ fetch-combines provider='':
 test:
     python3 scripts/test_update_models.py
     python3 scripts/test_validate_search.py
+    python3 scripts/test_validate_descriptors.py
     python3 scripts/test_build_catalog_index.py
     python3 scripts/test_validate_logos.py
     python3 scripts/test_fetch_logos_combines.py
