@@ -27,7 +27,7 @@ es = "OpenAI (Oficial)"
 ru = "OpenAI (Официальный)"
 
 [entrypoint.defaults]
-deep = "gpt-6.1-sol"
+deep = "gpt-6.3-astra"
 normal = "gpt-5"
 basic = "gpt-5-mini"
 
@@ -35,6 +35,14 @@ basic = "gpt-5-mini"
 deep = 1
 normal = 1
 basic = 2
+
+[[entrypoint.models]]
+id = "gpt-6.2-cyber"
+
+[entrypoint.models.pricing]
+input_per_million = 40.0
+output_per_million = 200.0
+cached_per_million = 2.0
 
 [[entrypoint.models]]
 id = "gpt-5.4-pro"
@@ -70,6 +78,14 @@ output_per_million = 50.0
 cached_per_million = 1.0
 
 [[entrypoint.models]]
+id = "gpt-6-astra-healthcare"
+
+[entrypoint.models.pricing]
+input_per_million = 10.0
+output_per_million = 50.0
+cached_per_million = 1.0
+
+[[entrypoint.models]]
 id = "gpt-6-astra-pro"
 supports_vision = true
 
@@ -86,6 +102,46 @@ supports_vision = true
 input_per_million = 8.0
 output_per_million = 15.0
 cached_per_million = 2.0
+
+[[entrypoint.models]]
+id = "gpt-6.2-astra"
+
+[entrypoint.models.pricing]
+input_per_million = 8.0
+output_per_million = 40.0
+cached_per_million = 0.4
+
+[[entrypoint.models]]
+id = "gpt-6.2-astra-healthcare"
+
+[entrypoint.models.pricing]
+input_per_million = 8.0
+output_per_million = 40.0
+cached_per_million = 0.4
+
+[[entrypoint.models]]
+id = "gpt-6.2-astra-pro"
+
+[entrypoint.models.pricing]
+input_per_million = 8.0
+output_per_million = 40.0
+cached_per_million = 0.4
+
+[[entrypoint.models]]
+id = "gpt-6.3-astra"
+
+[entrypoint.models.pricing]
+input_per_million = 8.0
+output_per_million = 40.0
+cached_per_million = 0.4
+
+[[entrypoint.models]]
+id = "gpt-6.3-astra-healthcare"
+
+[entrypoint.models.pricing]
+input_per_million = 8.0
+output_per_million = 40.0
+cached_per_million = 0.4
 
 [[entrypoint.models]]
 id = "gpt-5.4"
@@ -124,6 +180,14 @@ output_per_million = 10.0
 cached_per_million = 0.1
 
 [[entrypoint.models]]
+id = "gpt-6.1-sol-healthcare"
+
+[entrypoint.models.pricing]
+input_per_million = 2.0
+output_per_million = 10.0
+cached_per_million = 0.1
+
+[[entrypoint.models]]
 id = "gpt-6.1-sol-pro"
 supports_vision = true
 
@@ -131,6 +195,54 @@ supports_vision = true
 input_per_million = 2.0
 output_per_million = 10.0
 cached_per_million = 0.1
+
+[[entrypoint.models]]
+id = "gpt-6.2-sol"
+
+[entrypoint.models.pricing]
+input_per_million = 2.0
+output_per_million = 10.0
+cached_per_million = 0.1
+
+[[entrypoint.models]]
+id = "gpt-6.2-sol-healthcare"
+
+[entrypoint.models.pricing]
+input_per_million = 2.0
+output_per_million = 10.0
+cached_per_million = 0.1
+
+[[entrypoint.models]]
+id = "gpt-6.2-sol-pro"
+
+[entrypoint.models.pricing]
+input_per_million = 2.0
+output_per_million = 10.0
+cached_per_million = 0.1
+
+[[entrypoint.models]]
+id = "gpt-6.1-terra"
+
+[entrypoint.models.pricing]
+input_per_million = 1.0
+output_per_million = 5.0
+cached_per_million = 0.05
+
+[[entrypoint.models]]
+id = "gpt-6.1-terra-healthcare"
+
+[entrypoint.models.pricing]
+input_per_million = 1.0
+output_per_million = 5.0
+cached_per_million = 0.05
+
+[[entrypoint.models]]
+id = "gpt-6.1-terra-pro"
+
+[entrypoint.models.pricing]
+input_per_million = 1.0
+output_per_million = 5.0
+cached_per_million = 0.05
 
 [[entrypoint.models]]
 id = "gpt-5.4-mini"
@@ -153,6 +265,14 @@ cached_per_million = 0.02
 [[entrypoint.models]]
 id = "gpt-6-luna"
 supports_vision = true
+
+[entrypoint.models.pricing]
+input_per_million = 0.1
+output_per_million = 0.5
+cached_per_million = 0.01
+
+[[entrypoint.models]]
+id = "gpt-6-luna-healthcare"
 
 [entrypoint.models.pricing]
 input_per_million = 0.1
@@ -218,6 +338,14 @@ cached_per_million = 7.5
 
 [[entrypoint.models]]
 id = "gpt-daybreak-red-latest"
+
+[entrypoint.models.pricing]
+input_per_million = 12.5
+output_per_million = 75.0
+cached_per_million = 1.25
+
+[[entrypoint.models]]
+id = "gpt-5.6-cyber"
 
 [entrypoint.models.pricing]
 input_per_million = 12.5
@@ -328,6 +456,23 @@ supports_vision = false
 [entrypoint.models.pricing]
 input_per_million = 2.5
 output_per_million = 10.0
+
+[[entrypoint.models]]
+id = "gpt-5"
+supports_vision = true
+
+[entrypoint.models.pricing]
+input_per_million = 1.25
+output_per_million = 10.0
+cached_per_million = 0.125
+
+[[entrypoint.models]]
+id = "gpt-5-mini"
+
+[entrypoint.models.pricing]
+input_per_million = 0.25
+output_per_million = 2.0
+cached_per_million = 0.025
 
 [[entrypoint.models]]
 id = "gpt-4o"
@@ -472,23 +617,6 @@ supports_vision = true
 input_per_million = 1.75
 output_per_million = 14.0
 cached_per_million = 0.175
-
-[[entrypoint.models]]
-id = "gpt-5"
-supports_vision = true
-
-[entrypoint.models.pricing]
-input_per_million = 1.25
-output_per_million = 10.0
-cached_per_million = 0.125
-
-[[entrypoint.models]]
-id = "gpt-5-mini"
-
-[entrypoint.models.pricing]
-input_per_million = 0.25
-output_per_million = 2.0
-cached_per_million = 0.025
 
 [[entrypoint.models]]
 id = "gpt-5.3-codex-spark"

@@ -1,0 +1,20 @@
+# MiniMax-M3.1-Flash Spot
+# Provider: fireworks
+
+[model]
+id = "accounts/fireworks/routers/minimax-m3p1-flash-spot"
+name = "MiniMax-M3.1-Flash Spot"
+provider_id = "fireworks"
+
+context_window = 1048576
+max_output_tokens = 524288
+supports_vision = true
+supports_function_calling = true
+supports_streaming = true
+supports_reasoning = true
+tags = ["flagship", "vision", "reasoning"]
+
+[model.pricing]
+input_per_million = 0.075
+output_per_million = 0.3
+cached_per_million = 0.0075
