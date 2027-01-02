@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-import validate_descriptors as vd  # noqa: E402
+import validate_descriptors as vd
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -186,12 +186,15 @@ placement = ["bad"]
 
     def test_self_dependency_is_rejected(self) -> None:
         src = _minimal_valid_toml().replace(
-            'id = "encoder"\nkind = "encoder"\ndependencies = []',
-            'id = "encoder"\nkind = "encoder"\ndependencies = ["encoder"]',
+            "dependencies = []",
+            'dependencies = ["encoder"]',
+            1,
         )
         errs = self._validate_source(src)
-        self.assertTrue(any("dependency 'encoder' is not a known component id" in e for e in errs), errs)
-
+        self.assertTrue(
+            any("dependency 'encoder' is not a known component id" in e for e in errs),
+            errs,
+        )
     def test_duplicate_scale_tier_id_is_rejected(self) -> None:
         src = _minimal_valid_toml() + """
 [[scale.tiers]]

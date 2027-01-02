@@ -9,9 +9,10 @@ Exit code 0 = all files valid; 1 = violations found.
 from __future__ import annotations
 
 import sys
-import tomllib
 from pathlib import Path
 from typing import Any
+
+import tomllib
 
 ENUMS: dict[str, set[str]] = {
     "component_kind": {"encoder", "dit", "vae", "decoder", "tokenizer", "other"},
@@ -139,10 +140,8 @@ def validate_component(
         err(errors, path, f"{where} must be a table")
         return
     cid = check_string(comp, "id", where, errors, path, non_empty=True)
-    if cid is not None:
-        if cid in comp_ids:
-            err(errors, path, f"duplicate component id '{cid}'")
-        comp_ids.add(cid)
+    if cid is not None and cid in comp_ids:
+        err(errors, path, f"duplicate component id '{cid}'")
     check_enum(comp, "kind", "component_kind", where, errors, path)
     deps = comp.get("dependencies", [])
     if not isinstance(deps, list):
@@ -151,6 +150,8 @@ def validate_component(
         for dep in deps:
             if not isinstance(dep, str) or dep not in comp_ids:
                 err(errors, path, f"{where}: dependency '{dep}' is not a known component id")
+    if cid is not None:
+        comp_ids.add(cid)
     for io_kind in ("inputs", "outputs"):
         io_list = comp.get(io_kind, [])
         if not isinstance(io_list, list):
